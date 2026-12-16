@@ -14,27 +14,29 @@ const PORT = Number(process.env.PORT) || 3000;
 // Trust proxy khi chạy qua Tailscale Funnel / reverse proxy
 app.set('trust proxy', 1);
 
-// Rate limiting
-// Giới hạn chung cho toàn bộ API: đủ cho ~500 người dùng đồng thời
+app.disable('x-powered-by');
+
+// Rate limiting (production)
+// Mục tiêu: hỗ trợ tối đa ~10.000 người dùng cùng thời điểm (phụ thuộc hạ tầng triển khai).
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 phút
-  max: 1500, // 1500 request/IP/phút
+  max: 30000, // 30.000 request/IP/phút (đủ dư cho lưu lượng lớn; giới hạn theo IP)
   standardHeaders: true,
   legacyHeaders: false,
   skip: (req) => {
     const path = req.path;
     return path === '/health' || path === '/healthz' || path === '/api/health';
   },
-  message: { error: 'Hệ thống đang có quá nhiều truy cập. Vui lòng thử lại sau giây lát.' },
+  message: { error: 'Hệ thống đang quá tải, vui lòng thử lại sau giây lát.' },
 });
 
-// Giới hạn riêng cho đăng nhập: chống brute-force nhưng vẫn cho phép điểm danh dồn
+// Giới hạn riêng cho đăng nhập: chống brute-force nhưng cho phép điểm danh quy mô lớn
 const loginLimiter = rateLimit({
   windowMs: 10 * 60 * 1000, // 10 phút
-  max: 40, // tối đa 40 lần đăng nhập/IP/10 phút
+  max: 300, // tối đa 300 lần đăng nhập/IP/10 phút
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Quá nhiều yêu cầu đăng nhập từ IP này. Vui lòng thử lại sau 10 phút.' },
+  message: { error: 'Quá nhiều yêu cầu đăng nhập từ IP này. Vui lòng thử lại sau vài phút.' },
 });
 
 app.use('/api/', apiLimiter);
@@ -526,17 +528,7 @@ app.get('/api/reports/export-csv', (req: Request, res: Response) => {
   res.send(csvContent);
 });
 
-// --- RESET DEMO DATA ---
-app.post('/api/demo/reset', (req: Request, res: Response) => {
-  const user = getAuthUser(req);
-  if (!user || user.role !== 'ADMIN') {
-    return res.status(403).json({ error: 'Chỉ Quản trị viên mới được thiết lập lại dữ liệu demo.' });
-  }
-
-  db.resetToDemo();
-  db.logAudit(user, 'RESET_DEMO_DATA', 'SYSTEM', 'GLOBAL', 'Khôi phục toàn bộ dữ liệu mẫu ban đầu theo chuẩn quy chế.');
-  res.json({ success: true, message: 'Đã khôi phục dữ liệu mẫu thành công.' });
-});
+// (�� t?t endpoint reset d? li?u demo cho m�i tru?ng v?n h�nh th?t)
 
 // --- VITE MIDDLEWARE SETUP ---
 async function startServer() {
