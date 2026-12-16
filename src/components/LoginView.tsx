@@ -35,7 +35,7 @@ const ROLE_GUIDE = [
   {
     code: 'CANBO',
     label: 'Cán bộ Đoàn',
-    desc: 'Tạo hoạt động, mở – đóng điểm danh QR, xuất báo cáo',
+    desc: 'Tạo hoạt động, mở điểm danh QR, xuất báo cáo',
     accent: 'border-sky-400/30 bg-sky-500/10 text-sky-100',
     dot: 'bg-sky-400',
   },
@@ -94,9 +94,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
   return (
     <div className="min-h-screen bg-slate-100">
       <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-        {/* ================= PANEL THƯƠNG HIỆU ================= */}
+        {/* Brand panel */}
         <aside className="relative hidden overflow-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white px-6 py-8 sm:px-10 lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-12">
-          {/* Họa tiết nền */}
           <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky-500/20 blur-3xl" />
           <div className="pointer-events-none absolute bottom-0 -left-20 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl" />
 
@@ -119,7 +118,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
               </h1>
               <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
                 Điểm danh QR động, xác thực GPS thực địa và ảnh minh chứng — quản lý ngày
-                Công tác xã hội minh bạch, chính xác cho đoàn viên khoa Cơ khí.
+                công tác xã hội minh bạch, chính xác cho đoàn viên khoa Cơ khí.
               </p>
             </div>
 
@@ -130,10 +129,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                 { icon: Camera, text: 'Ảnh minh chứng có dấu thời gian' },
                 { icon: ShieldCheck, text: 'Phân quyền theo tài khoản được cấp' },
               ].map(({ icon: Icon, text }) => (
-                <li
-                  key={text}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 backdrop-blur-sm"
-                >
+                <li key={text} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 backdrop-blur-sm">
                   <Icon className="h-4 w-4 shrink-0 text-amber-300" />
                   <span className="text-blue-50">{text}</span>
                 </li>
@@ -146,10 +142,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
               </p>
               <div className="grid gap-2 sm:grid-cols-3">
                 {ROLE_GUIDE.map((role) => (
-                  <div
-                    key={role.code}
-                    className={`rounded-xl border px-3 py-2.5 backdrop-blur-sm ${role.accent}`}
-                  >
+                  <div key={role.code} className={`rounded-xl border px-3 py-2.5 backdrop-blur-sm ${role.accent}`}>
                     <div className="flex items-center gap-1.5">
                       <span className={`h-1.5 w-1.5 rounded-full ${role.dot}`} />
                       <span className="text-[11px] font-bold uppercase tracking-wide">{role.label}</span>
@@ -163,26 +156,26 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
 
           <div className="relative mt-8 hidden lg:block">
             <p className="text-xs font-semibold text-blue-200/80">
-              ★ Kết nối đoàn viên – Số hóa hoạt động ★
+              Kết nối Đoàn viên — Số hóa hoạt động
             </p>
           </div>
         </aside>
 
-        {/* ================= FORM ĐĂNG NHẬP ================= */}
-        <main className="flex items-center justify-center px-4 py-10 sm:px-8">
+        {/* Login form */}
+        <main className="flex items-center justify-center px-4 py-8 sm:px-8 sm:py-10">
           <div className="w-full max-w-md space-y-5">
-            {/* Logo cho mobile */}
+            {/* Mobile logo */}
             <div className="flex items-center gap-3 lg:hidden">
               <YouthUnionLogo size={40} />
-              <div className="leading-tight">
+              <div className="leading-tight min-w-0">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-amber-600">
                   Đoàn khoa Cơ khí
                 </p>
-                <p className="text-lg font-extrabold uppercase text-blue-900">Điểm danh số</p>
+                <p className="text-lg font-extrabold uppercase text-blue-900 truncate">Điểm danh số</p>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
               <div className="mb-6 space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-800">
                   <KeyRound className="h-3 w-3" />
@@ -191,14 +184,12 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                 <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
                   Đăng nhập hệ thống
                 </h2>
-                <p className="text-xs text-slate-500">
-                  Dành cho tài khoản đã được Đoàn khoa cấp. Vai trò và quyền hạn được xác định
-                  tự động theo tài khoản.
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Dành cho tài khoản đã được Đoàn khoa cấp. Vai trò và quyền hạn được xác định tự động theo tài khoản.
                 </p>
               </div>
 
               <form onSubmit={handleLogin} className="space-y-4" noValidate>
-                {/* Họ tên viết tắt */}
                 <div>
                   <label htmlFor="identifier" className="mb-1.5 block text-xs font-bold text-slate-700">
                     Họ và tên viết tắt
@@ -218,12 +209,11 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                       className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm font-medium transition-all focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                     />
                   </div>
-                  <span className="mt-1 block text-[11px] text-slate-400">
+                  <span className="mt-1 block text-[11px] text-slate-400 leading-relaxed">
                     Nhập tên tài khoản được cấp hoặc chữ cái đầu họ tên (bỏ dấu, không cách).
                   </span>
                 </div>
 
-                {/* Mật khẩu */}
                 <div>
                   <label htmlFor="password" className="mb-1.5 block text-xs font-bold text-slate-700">
                     Mật khẩu
@@ -257,10 +247,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                 </div>
 
                 {error && (
-                  <div
-                    role="alert"
-                    className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700"
-                  >
+                  <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -296,7 +283,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                 để được hỗ trợ cấp lại mật khẩu mặc định.
               </p>
               <p className="mt-2 text-[10px] text-slate-400">
-                Được phát triển bởi Đoàn khoa Cơ khí – Đoàn trường Cao đẳng Kiên Giang.
+                Được phát triển bởi Đoàn khoa Cơ khí — Đoàn trường Cao đẳng Kiên Giang.
               </p>
             </div>
           </div>

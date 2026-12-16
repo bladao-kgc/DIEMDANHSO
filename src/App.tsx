@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import type { UserProfile, UserRole, Activity, Attendance } from './types/index.ts';
+import type { UserProfile, UserRole, Activity } from './types/index.ts';
 import { api } from './services/api.ts';
 import { Navbar } from './components/Navbar.tsx';
 import { BottomNav } from './components/BottomNav.tsx';
@@ -81,9 +81,9 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center space-y-3">
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-3 px-4">
         <RefreshCw className="w-8 h-8 text-blue-900 animate-spin" />
-        <span className="text-xs font-semibold text-slate-600">
+        <span className="text-sm font-semibold text-slate-600 text-center">
           Đang tải hệ thống Điểm Danh Số...
         </span>
       </div>
@@ -96,7 +96,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between selection:bg-blue-600 selection:text-white">
-      <div>
+      <div className="min-w-0">
         {/* Top Navbar */}
         <Navbar
           user={currentUser}
@@ -106,7 +106,7 @@ export default function App() {
         />
 
         {/* Main Content Container */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-12">
+        <main className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-28 lg:pb-12 min-w-0">
           {currentUser.role === 'ADMIN' && (
             <AdminDashboard
               currentUser={currentUser}
@@ -140,19 +140,16 @@ export default function App() {
       </div>
 
       {/* Footer */}
-      <footer 
-        className="bg-white border-t border-slate-200 py-6 text-center hidden lg:block"
-        style={{ fontFamily: "'Times New Roman', Times, serif", lineHeight: '17px' }}
+      <footer
+        className="bg-white border-t border-slate-200 py-5 sm:py-6 text-center hidden lg:block"
+        style={{ fontFamily: "'Times New Roman', Times, serif" }}
       >
-        <div className="max-w-7xl mx-auto px-4 space-y-2">
-          <p className="font-semibold text-slate-700 text-[14pt] leading-relaxed">
-            Được phát triển bởi Đoàn khoa Cơ khí trực thuộc Đoàn trường Cao đẳng Kiên Giang.
+        <div className="max-w-7xl mx-auto px-4 space-y-1.5">
+          <p className="font-semibold text-slate-700 text-sm sm:text-base leading-relaxed">
+            Được phát triển bởi Đoàn khoa Cơ khí - trực thuộc Đoàn trường Cao đẳng Kiên Giang.
           </p>
-          <p 
-            className="text-blue-900 font-bold"
-            style={{ fontSize: '17.6667px', lineHeight: '29.3333px' }}
-          >
-            Kết nối đoàn viên - Số hóa hoạt động
+          <p className="text-blue-900 font-bold text-base sm:text-lg leading-relaxed">
+            Kết nối Đoàn viên - Số hóa hoạt động
           </p>
         </div>
       </footer>
@@ -165,7 +162,7 @@ export default function App() {
         onOpenScanner={handleOpenScanner}
       />
 
-      {/* MODAL: MÀN HÌNH CHIẾU QR ĐỘNG CHO CÁN BỘ / ADMIN */}
+      {/* MODAL: QR ĐỘNG CHO CÁN BỘ / ADMIN */}
       {projectorActivity && (
         <QRProjectorModal
           activity={projectorActivity}
@@ -176,13 +173,13 @@ export default function App() {
         />
       )}
 
-      {/* MODAL: QUÉT QR & KIỂM TRA THỰC ĐỊA CHO ĐOÀN VIÊN */}
+      {/* MODAL: QUÉT QR CHO ĐOÀN VIÊN */}
       {isScannerOpen && (
         <StudentScannerModal
           user={currentUser}
           activeActivities={activeActivities}
           onClose={() => setIsScannerOpen(false)}
-          onSuccess={async (att, days) => {
+          onSuccess={async () => {
             // Refresh user profile to reflect newly awarded CTXH days
             const res = await api.getMe();
             setCurrentUser(res.user);
